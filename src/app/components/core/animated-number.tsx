@@ -1,6 +1,7 @@
 'use client';
 import { cn } from '@/utils';
-import { motion, SpringOptions, useSpring, useTransform } from 'framer-motion';
+import { motion, useSpring, useTransform } from 'framer-motion';
+import type { SpringOptions } from 'framer-motion';
 import { useEffect } from 'react';
 
 type AnimatedNumber = {

@@ -1,10 +1,10 @@
 "use client";
-import { MouseEventHandler, useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
+import type { MouseEventHandler } from "react";
 import { Sparkle } from "lucide-react";
-import { loadFull } from "tsparticles";
 
 import type { ISourceOptions } from "@tsparticles/engine";
-import Particles, { initParticlesEngine } from "@tsparticles/react";
+import Particles from "@tsparticles/react";
 
 const options: ISourceOptions = {
   key: "star",
@@ -123,16 +123,7 @@ export default function AiButton({
   text: string;
   onClick?: MouseEventHandler<HTMLButtonElement>;
 }) {
-  const [particleState, setParticlesReady] = useState<"loaded" | "ready">();
   const [isHovering, setIsHovering] = useState(false);
-
-  useEffect(() => {
-    initParticlesEngine(async (engine) => {
-      await loadFull(engine);
-    }).then(() => {
-      setParticlesReady("loaded");
-    });
-  }, []);
 
   const modifiedOptions = useMemo(() => {
     options.autoPlay = isHovering;
@@ -171,18 +162,13 @@ export default function AiButton({
 
         <span className="font-semibold">{text}</span>
       </div>
-      {!!particleState && (
-        <Particles
-          id="whatever"
-          className={`pointer-events-none absolute -bottom-4 -left-4 -right-4 -top-4 z-0 opacity-0 transition-opacity ${
-            particleState === "ready" ? "group-hover:opacity-100" : ""
-          }`}
-          particlesLoaded={async () => {
-            setParticlesReady("ready");
-          }}
-          options={modifiedOptions}
-        />
-      )}
+      <Particles
+        id="whatever"
+        className={`pointer-events-none absolute -bottom-4 -left-4 -right-4 -top-4 z-0 opacity-0 transition-opacity ${
+          isHovering ? "opacity-100" : ""
+        }`}
+        options={modifiedOptions}
+      />
     </button>
   );
 }

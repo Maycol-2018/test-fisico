@@ -1,6 +1,7 @@
-import { ReactNode, useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import type { ReactNode } from "react";
 
-import { cn } from "@/lib/utils";
+import { cn } from "@/utils";
 
 interface TypingTextProps {
   /**
@@ -119,10 +120,10 @@ function NormalEffect({
   return <>{text.slice(0, Math.max(index, Math.min(text.length, alwaysVisibleCount ?? 1)))}</>;
 }
 
-enum TypingDirection {
-  Forward = 1,
-  Backward = -1,
-}
+const TypingDirection = {
+  Forward: 1,
+  Backward: -1,
+} as const;
 
 function CursorWrapper({
   visible,
@@ -162,7 +163,7 @@ function Type({
   hideCursorOnComplete,
 }: TypingTextProps) {
   const [index, setIndex] = useState(0);
-  const [direction, setDirection] = useState<TypingDirection>(TypingDirection.Forward);
+  const [direction, setDirection] = useState<1 | -1>(TypingDirection.Forward);
   const [isComplete, setIsComplete] = useState(false);
 
   const words = useMemo(() => text.split(/\s+/), [text]);
@@ -170,7 +171,7 @@ function Type({
 
   useEffect(() => {
     // eslint-disable-next-line prefer-const
-    let interval: NodeJS.Timeout;
+    let interval: ReturnType<typeof setInterval>;
 
     const startTyping = () => {
       setIndex((prevDir) => {
@@ -188,7 +189,7 @@ function Type({
   }, [total, direction, delay]);
 
   useEffect(() => {
-    let timeout: NodeJS.Timeout;
+    let timeout: ReturnType<typeof setTimeout>;
 
     if (index >= total && repeat) {
       timeout = setTimeout(() => {

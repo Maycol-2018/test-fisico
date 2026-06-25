@@ -2,12 +2,12 @@
 
 import {
   createContext,
-  ReactNode,
   useContext,
   useMemo,
   useState,
 } from "react";
-import { PhysicalAnswers, SurveyLanguage } from "./types";
+import type { ReactNode } from "react";
+import { type PhysicalAnswers, type SurveyLanguage } from "./types";
 
 interface SurveyState {
   language: SurveyLanguage | null;

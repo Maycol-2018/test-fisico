@@ -1,4 +1,4 @@
-import { PhysicalQuestion, SurveyLanguage } from "./types";
+import { type PhysicalQuestion, type SurveyLanguage } from "./types";
 
 const surveyTextBase = {
   chooseLanguage: "",

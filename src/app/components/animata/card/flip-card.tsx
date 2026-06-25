@@ -1,7 +1,6 @@
 import { cn } from "@/utils";
-import { LucideProps } from "lucide-react";
-import Image from "next/image";
-import { ForwardRefExoticComponent, RefAttributes } from "react";
+import type { LucideProps } from "lucide-react";
+import type { ForwardRefExoticComponent, RefAttributes } from "react";
 
 interface FlipCardProps extends React.HTMLAttributes<HTMLDivElement> {
   image?: string;
@@ -68,12 +67,10 @@ export default function FlipCard({
           }}
         >
           {image ? (
-            <Image
+            <img
               src={image}
               alt="image"
               className="h-full w-full rounded-3xl object-cover shadow-2xl shadow-black/30"
-              height={0}
-              width={0}
               style={{
                 height: "100%",
                 width: "100%",

@@ -1,5 +1,3 @@
-import React from "react";
-
 const FireWorksVariant2 = () => {
   return (
     <svg

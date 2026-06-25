@@ -3,11 +3,12 @@
 
 'use client'
 
-import { FC, memo } from 'react'
+import { memo } from 'react'
+import type { FC } from 'react'
 import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter'
 import { coldarkDark } from 'react-syntax-highlighter/dist/cjs/styles/prism'
 
-import { useCopyToClipboard } from '@/app/hooks/use-copy-to-clipboard'
+import { useCopyToClipboard } from '@/hooks/use-copy-to-clipboard'
 import { Button } from '@/components/ui/button'
 import { Check, Copy } from 'lucide-react'
 

@@ -1,6 +1,3 @@
-"use client";
-
-import Image from "next/image";
 import { useEffect, useState } from "react";
 
 interface CfamSurveyLandingProps {
@@ -31,13 +28,12 @@ export function CfamSurveyLanding({ onStart }: CfamSurveyLandingProps) {
     <div className="h-screen bg-[#FFFFFF] flex">
       <div className="w-full lg:w-2/3 flex flex-col h-full">
         <div className="h-16 px-4 flex items-center pt-8 pb-6">
-          <Image
+          <img
             src="/images/mkLogo.png"
             alt="MK Preventiona"
             width={180}
             height={48}
             className="h-10 w-auto object-contain"
-            priority
           />
         </div>
 
@@ -45,20 +41,22 @@ export function CfamSurveyLanding({ onStart }: CfamSurveyLandingProps) {
           <div className="max-w-xl mx-auto w-full flex-1 flex flex-col justify-center">
             <div
               className={`transition-all duration-500 transform ${
-                isVisible ? "opacity-100 translate-x-0" : "opacity-0 translate-x-8"
+                isVisible
+                  ? "opacity-100 translate-x-0"
+                  : "opacity-0 translate-x-8"
               }`}
             >
-              <h1 className="font-sans text-2xl font-bold tracking-tight text-[#254575] mb-4">
+              <h1 className="font-sans text-2xl font-bold tracking-tight text-[#111827] mb-4">
                 Te haremos algunas preguntas sobre tu bienestar físico laboral
               </h1>
-              <p className="text-sm font-normal text-[#424242] mb-8 leading-relaxed">
+              <p className="text-sm font-normal text-[#1f2937] mb-8 leading-relaxed">
                 Te invitamos a completar el Test de Bienestar Físico Laboral
-                Inicial - MK Preventiona. Esta herramienta rápida y
-                confidencial nos permitirá identificar señales de fatiga,
-                sobrecarga, molestias musculoesqueléticas y percepción de riesgo
-                físico durante tu jornada.
+                Inicial - MK Preventiona. Esta herramienta rápida y confidencial
+                nos permitirá identificar señales de fatiga, sobrecarga,
+                molestias musculoesqueléticas y percepción de riesgo físico
+                durante tu jornada.
               </p>
-              <p className="text-sm font-normal text-[#424242] mb-4">
+              <p className="text-sm font-normal text-[#1f2937] mb-4">
                 <strong>Nota importante:</strong> Responde según cómo te has
                 sentido durante las últimas 4 semanas.
               </p>
@@ -67,7 +65,7 @@ export function CfamSurveyLanding({ onStart }: CfamSurveyLandingProps) {
                 disabled={isNavigationLocked}
                 className={`rounded-full px-5 py-2 text-sm font-bold transition-colors ${
                   isNavigationLocked
-                    ? "bg-[#424242]/30 text-[#424242] cursor-not-allowed"
+                    ? "bg-[#424242]/30 text-[#1f2937] cursor-not-allowed"
                     : "bg-[#254575] text-[#FFFFFF] hover:bg-[#1d365c]"
                 }`}
               >

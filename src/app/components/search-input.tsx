@@ -1,25 +1,24 @@
-"use client";
 import qs from "query-string";
 import { useEffect, useState } from "react";
 import { Input } from "./ui/input";
 import { Search } from "lucide-react";
-import { useDebounce } from "@/app/hooks/use-debounce";
+import { useDebounce } from "@/hooks/use-debounce";
 
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
 
 export const SearchInput = () => {
   const [value, setValue] = useState("");
   const debounce = useDebounce(value, 500);
-  const router = useRouter();
-  const pathname = usePathname();
-  const searchParams = useSearchParams();
+  const navigate = useNavigate();
+  const location = useLocation();
+  const [searchParams] = useSearchParams();
 
   const currentCategoryId = searchParams.get("categoryId");
 
   useEffect(() => {
     const url = qs.stringifyUrl(
       {
-        url: pathname,
+        url: location.pathname,
         query: {
           categoryId: currentCategoryId,
           title: debounce,
@@ -28,8 +27,8 @@ export const SearchInput = () => {
       { skipEmptyString: true, skipNull: true }
     );
 
-    router.push(url);
-  }, [debounce, currentCategoryId, router, pathname]);
+    navigate(url);
+  }, [debounce, currentCategoryId, navigate, location.pathname]);
 
   return (
     <div className="relative">

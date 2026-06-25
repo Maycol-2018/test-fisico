@@ -1,5 +1,3 @@
-"use client";
-
 import { useState } from "react";
 import CfamSurvey from "./CfamSurvey";
 import { CfamSurveyLanding } from "./CfamSurveyLanding";

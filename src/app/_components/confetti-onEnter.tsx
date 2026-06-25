@@ -1,5 +1,5 @@
 "use client";
-import { useConfettiStore } from "@/app/hooks/use-confetti-store";
+import { useConfettiStore } from "@/hooks/use-confetti-store";
 import React from "react";
 
 const ConfettiOnEnter = () => {

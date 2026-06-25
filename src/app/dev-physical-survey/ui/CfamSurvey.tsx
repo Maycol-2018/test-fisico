@@ -10,11 +10,11 @@ import {
   surveyText,
 } from "./cfam-content";
 import {
-  PhysicalAnswers,
-  PhysicalQuestion,
-  PhysicalSurveyResult,
-  RiskLevel,
-  SurveyLanguage,
+  type PhysicalAnswers,
+  type PhysicalQuestion,
+  type PhysicalSurveyResult,
+  type RiskLevel,
+  type SurveyLanguage,
 } from "./types";
 import { SurveyStateProvider, useSurveyState } from "./useSurveyState";
 
@@ -180,7 +180,7 @@ function CfamSurveyInner({ empresa }: { empresa: string }) {
                     type="button"
                     variant="ghost"
                     onClick={goToLogin}
-                    className="justify-start font-bold text-[#424242] hover:text-[#254575]"
+                    className="justify-start font-bold text-[#1f2937] hover:text-[#111827]"
                   >
                     {copy.backToLogin}
                   </Button>
@@ -189,7 +189,7 @@ function CfamSurveyInner({ empresa }: { empresa: string }) {
                     type="button"
                     variant="outline"
                     onClick={goBack}
-                    className="w-full border-[#38BED6] font-bold text-[#254575] hover:bg-[#38BED6]/10 sm:w-auto"
+                    className="w-full border-[#38BED6] font-bold text-[#111827] hover:bg-[#38BED6]/10 sm:w-auto"
                   >
                     {copy.back}
                   </Button>
@@ -208,7 +208,7 @@ function CfamSurveyInner({ empresa }: { empresa: string }) {
               </div>
             )}
 
-            <p className="text-center text-[11px] leading-relaxed text-[#424242]/60">
+            <p className="text-center text-[11px] leading-relaxed text-[#1f2937]/60">
               {surveyCopyright}
             </p>
           </footer>
@@ -240,11 +240,11 @@ function DiagnosisStep({
 }) {
   return (
     <div className="mx-auto flex min-h-[470px] max-w-3xl flex-col justify-center">
-      <p className="text-sm font-bold text-[#38BED6]">Diagnóstico registrado</p>
-      <h1 className="mt-2 font-sans text-3xl font-bold leading-tight tracking-tight text-[#254575]">
+      <p className="text-sm font-bold text-[#0e7490]">Diagnóstico registrado</p>
+      <h1 className="mt-2 font-sans text-3xl font-bold leading-tight tracking-tight text-[#111827]">
         Resultado de tu Evaluación Física
       </h1>
-      <p className="mt-4 text-base font-normal leading-relaxed text-[#424242]">
+      <p className="mt-4 text-base font-normal leading-relaxed text-[#1f2937]">
         Hemos procesado tus respuestas del Test de Bienestar Físico Laboral
         Inicial - MK Preventiona y registrado el puntaje obtenido para orientar
         el siguiente paso de asesoría.
@@ -256,24 +256,24 @@ function DiagnosisStep({
           getToneClasses(result.riskLevel.tone),
         )}
       >
-        <p className="text-sm font-bold uppercase tracking-wide text-[#254575]">
+        <p className="text-sm font-bold uppercase tracking-wide text-[#111827]">
           Tu puntuación
         </p>
-        <p className="mt-2 font-sans text-3xl font-bold tracking-tight text-[#38BED6]">
+        <p className="mt-2 font-sans text-3xl font-bold tracking-tight text-[#0e7490]">
           {result.totalScore}/50 puntos - {result.riskLevel.label}
         </p>
-        <p className="mt-3 text-sm font-normal leading-relaxed text-[#424242]">
+        <p className="mt-3 text-sm font-normal leading-relaxed text-[#1f2937]">
           {result.riskLevel.description}
         </p>
       </div>
 
-      <div className="mt-8 grid grid-cols-1 gap-3 text-sm text-[#424242] sm:grid-cols-2">
+      <div className="mt-8 grid grid-cols-1 gap-3 text-sm text-[#1f2937] sm:grid-cols-2">
         <div className="rounded-lg border border-[#38BED6]/30 bg-[#FFFFFF] p-4">
-          <p className="font-bold text-[#254575]">Servicio recomendado</p>
+          <p className="font-bold text-[#111827]">Servicio recomendado</p>
           <p className="mt-1">{result.service.name}</p>
         </div>
         <div className="rounded-lg border border-[#38BED6]/30 bg-[#FFFFFF] p-4">
-          <p className="font-bold text-[#254575]">Categoría</p>
+          <p className="font-bold text-[#111827]">Categoría</p>
           <p className="mt-1">{result.service.categories.name}</p>
         </div>
       </div>
@@ -302,7 +302,7 @@ function LanguageStep({
 
   return (
     <div className="mx-auto flex min-h-[470px] max-w-3xl flex-col items-center justify-center text-center">
-      <h1 className="font-sans text-2xl font-bold tracking-tight text-[#254575]">
+      <h1 className="font-sans text-2xl font-bold tracking-tight text-[#111827]">
         {copy.chooseLanguage}
       </h1>
 
@@ -319,10 +319,10 @@ function LanguageStep({
                 : "border-[#38BED6] hover:border-[#254575] hover:bg-[#38BED6]/10",
             )}
           >
-            <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#38BED6]/15 text-sm font-bold text-[#254575]">
+            <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#38BED6]/15 text-sm font-bold text-[#111827]">
               {language.flag}
             </span>
-            <span className="text-sm font-bold text-[#424242]">
+            <span className="text-sm font-bold text-[#1f2937]">
               {language.label}
             </span>
           </button>
@@ -338,11 +338,11 @@ function WelcomeStep() {
 
   return (
     <div className="mx-auto flex min-h-[470px] max-w-3xl flex-col justify-center">
-      <h1 className="text-center font-sans text-3xl font-bold leading-tight tracking-tight text-[#254575]">
+      <h1 className="text-center font-sans text-3xl font-bold leading-tight tracking-tight text-[#111827]">
         {copy.welcomeTitle}
       </h1>
 
-      <ul className="mx-auto mt-10 max-w-2xl space-y-4 text-base font-normal text-[#424242]">
+      <ul className="mx-auto mt-10 max-w-2xl space-y-4 text-base font-normal text-[#1f2937]">
         {copy.instructions.map((instruction) => (
           <li key={instruction} className="flex gap-3">
             <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-[#38BED6]" />
@@ -352,7 +352,7 @@ function WelcomeStep() {
       </ul>
 
       <div className="mx-auto mt-8 w-full max-w-2xl rounded-lg border border-[#38BED6]/40 bg-[#FFFFFF] p-4 shadow-sm">
-        <h2 className="text-sm font-bold uppercase tracking-wide text-[#254575]">
+        <h2 className="text-sm font-bold uppercase tracking-wide text-[#111827]">
           {copy.scaleTitle}
         </h2>
         <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-5">
@@ -361,8 +361,8 @@ function WelcomeStep() {
               key={option.value}
               className="rounded-lg border border-[#38BED6]/30 bg-[#FFFFFF] px-3 py-2 text-center shadow-sm"
             >
-              <p className="text-lg font-bold text-[#38BED6]">{option.value}</p>
-              <p className="text-xs font-normal text-[#424242]">
+              <p className="text-lg font-bold text-[#0e7490]">{option.value}</p>
+              <p className="text-xs font-normal text-[#1f2937]">
                 {option.label}
               </p>
             </div>
@@ -382,13 +382,13 @@ function QuestionStep({ questionIndex }: { questionIndex: number }) {
 
   return (
     <div className="mx-auto flex min-h-[470px] max-w-3xl flex-col justify-center">
-      <p className="text-sm font-bold text-[#38BED6]">
+      <p className="text-sm font-bold text-[#0e7490]">
         {copy.progressLabel} {questionIndex + 1} de {physicalQuestions.length}
       </p>
-      <h1 className="mt-2 font-sans text-2xl font-bold tracking-tight text-[#254575]">
+      <h1 className="mt-2 font-sans text-2xl font-bold tracking-tight text-[#111827]">
         {question.title}
       </h1>
-      <p className="mt-4 text-lg font-normal leading-relaxed text-[#424242]">
+      <p className="mt-4 text-lg font-normal leading-relaxed text-[#1f2937]">
         {question.prompt}
       </p>
 
@@ -405,7 +405,7 @@ function QuestionStep({ questionIndex }: { questionIndex: number }) {
                 "flex min-h-28 flex-col items-center justify-center rounded-lg border px-3 py-4 text-center transition",
                 isSelected
                   ? "border-[#254575] bg-[#254575] text-[#FFFFFF] shadow-sm ring-2 ring-[#38BED6]"
-                  : "border-[#38BED6] bg-[#FFFFFF] text-[#424242] hover:border-[#254575] hover:bg-[#38BED6]/10",
+                  : "border-[#38BED6] bg-[#FFFFFF] text-[#1f2937] hover:border-[#254575] hover:bg-[#38BED6]/10",
               )}
             >
               <span
@@ -413,7 +413,7 @@ function QuestionStep({ questionIndex }: { questionIndex: number }) {
                   "flex h-11 w-11 items-center justify-center rounded-full text-lg font-bold",
                   isSelected
                     ? "bg-[#38BED6] text-[#FFFFFF]"
-                    : "bg-[#38BED6]/10 text-[#254575]",
+                    : "bg-[#38BED6]/10 text-[#111827]",
                 )}
               >
                 {option.value}
@@ -425,7 +425,7 @@ function QuestionStep({ questionIndex }: { questionIndex: number }) {
       </div>
 
       <div className="mt-10 flex flex-col items-center gap-2">
-        <span className="text-sm font-bold text-[#424242]">
+        <span className="text-sm font-bold text-[#1f2937]">
           {Math.round(progress)}%
         </span>
         <div className="h-3 w-6/12 rounded-full bg-[#38BED6]/20">

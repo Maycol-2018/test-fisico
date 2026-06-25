@@ -2,7 +2,7 @@ import { AlertTriangle, CheckCircleIcon } from "lucide-react";
 import { cva, type VariantProps } from "class-variance-authority";
 
 import { cn } from "@/utils";
-import { FC } from "react";
+import type { FC } from "react";
 
 const bannerVariants = cva(
   "border text-center p-4 text-sm flex items-center w-full rounded-xl",

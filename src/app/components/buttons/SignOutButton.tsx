@@ -1,10 +1,6 @@
-'use client'
-import { signOut } from "next-auth/react";
-import React from "react";
-
 const SignOutButton = () => {
   const handleSignOut = async () => {
-    await signOut({ redirect: true, callbackUrl: "/sign-in" });
+    window.location.href = "/sign-in";
   };
 
   return (
