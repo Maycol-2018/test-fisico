@@ -79,7 +79,7 @@ export function CfamSurveyLanding({ onStart }: CfamSurveyLandingProps) {
       <div className="hidden lg:block lg:w-[44.445%] relative">
         <div className="absolute inset-0 bg-gradient-to-br from-[#254575]/85 to-[#38BED6]/45 z-10" />
         <img
-          src="/landing/eventProx3.webp"
+          src="/images/eventProx3.webp"
           alt="Placeholder"
           className="absolute inset-0 w-full h-full object-cover"
         />
